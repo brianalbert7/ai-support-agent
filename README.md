@@ -1,10 +1,28 @@
 # AI Support Agent
 
-A production-minded Spring Boot application for an internal knowledge assistant. Administrators upload PDF documents, and authenticated employees ask questions that are answered only from the uploaded knowledge base with document and page citations. An independently buildable React and TypeScript client in `frontend/` provides the browser-based product experience.
+**A full-stack retrieval-augmented generation (RAG) application for internal knowledge search.**
 
-The project demonstrates a complete retrieval-augmented generation (RAG) workflow rather than sending an ungrounded prompt directly to a language model.
+Built with Java 21, Spring Boot, React/TypeScript, PostgreSQL and pgvector. Administrators ingest PDFs, and authenticated employees ask questions with answers linked to the retrieved document pages.
+
+| Engineering focus | Implementation |
+| --- | --- |
+| API design & integration | REST controllers, OpenAPI, Spring AI/OpenAI integration, batch embeddings |
+| Reliable data workflows | PDF ingestion lifecycle, page-level provenance, Flyway migrations, pgvector retrieval |
+| Security | JWT access tokens, rotating hashed refresh tokens, role and conversation ownership checks |
+| Testing & delivery | JUnit, Mockito, MockMvc, Testcontainers, JaCoCo coverage gates, Docker and GitHub Actions |
+
+[Architecture](#architecture) · [Local setup](#local-setup) · [Demo walkthrough](#suggested-demo-workflow) · [Testing](#testing) · [Limitations](#current-limitations-and-roadmap)
 
 ![AI Support Agent product landing page](output/screenshots/product-home.png)
+
+## Review the project
+
+- **See the application:** [Grounded conversation screenshot](output/screenshots/conversation-overview.png), [citation evidence](output/screenshots/expanded-citation-overview.png), and [administrator document management](output/screenshots/document-management.png).
+- **Run automated tests without an OpenAI key:** with Java 21 and Docker running, execute `./mvnw verify`. Tests mock the OpenAI chat and embedding providers; container-backed integration tests exercise PostgreSQL/pgvector and migrations. Docker-dependent tests may skip if Docker is unavailable.
+- **Run the interactive local application:** follow [local setup](#local-setup). Interactive Java backend usage requires an OpenAI API key; inference can incur API charges. Never commit secrets or upload sensitive documents to a demo.
+- **CI evidence:** [successful main-branch CI run, August 14, 2026](https://github.com/brianalbert7/ai-support-agent/actions/runs/31768198700). This run verified the test and image-build workflow at commit `19e79f8`; it is historical evidence, not a claim that every later change has been tested.
+
+This repository contains the Java/Spring Boot implementation and React client. It is an independent portfolio project, not a claim of production AI employment or a deployed production service. Citation validation checks references against retrieved evidence, but does not by itself establish factual correctness. The [limitations](#current-limitations-and-roadmap) explain outstanding operational work.
 
 ## Why this project exists
 
